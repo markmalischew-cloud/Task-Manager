@@ -1,12 +1,35 @@
 // TaskItem.cs
 class TaskItem
 {
-    // Поля задачи
-    public string Title = "";
-    public string? Description;
-    public Priority Priority = Priority.Low;
-    public DateOnly? Deadline;
-    public bool IsCompleted;
+    private string _title = "";
+
+
+    public string Title
+    {
+        get => _title;
+
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Название задачи не должно быть пустым или состоять только из пробелов.", nameof(value));
+            }
+            _title = value.Trim();
+        }
+    }
+    
+    public string? Description { get; set; }
+
+    public Priority Priority { get; set; } = Priority.Low;
+
+    public DateOnly? Deadline { get; set; }
+
+    public bool IsCompleted { get; private set; } // только внутри класса устанавливается значение
+
+    public bool IsOverdue
+        => !IsCompleted && Deadline is not null && Deadline < DateOnly.FromDateTime(DateTime.Today);
+
+    
     // Методы задачи
     public void MarkAsDone()
     {
