@@ -1,19 +1,18 @@
 ﻿// Program.cs
-// task1
-TaskItem task1 = new TaskItem();
-task1.Title = "Готовка";
-task1.Deadline = new DateOnly(2026, 01, 01);
-Console.WriteLine($"Просрочена ли задача: {task1.IsOverdue}"); // true
-task1.MarkAsDone();
-Console.WriteLine($"Просрочена ли задача: {task1.IsOverdue}"); // false
-string taskInfo = task1.GetSummary();
-Console.WriteLine(taskInfo);
+TaskItem task1 = new TaskItem("Готовка", "Приготовить ужин", Priority.High, new DateOnly(2027, 02, 10));
+TaskItem task2 = new TaskItem("Программирование");
+Console.WriteLine(task1.GetSummary());
+Console.WriteLine(task2.GetSummary());
+Console.WriteLine(task1.CreatedAt); // Показывает точное время создания
 
-// task2
-
-TaskItem task2 = new TaskItem();
 try
 {
-    task2.Title = "";
+    TaskItem task3 = new TaskItem("", null, Priority.Normal, null);
 }
-catch (ArgumentException ex) { Console.WriteLine($"Неверные данные: {ex.Message}"); }
+catch (ArgumentException ex) { Console.WriteLine(ex.Message); }
+
+try
+{
+    TaskItem task3 = new TaskItem("Сделать дз", null, (Priority)99, null);
+}
+catch (ArgumentOutOfRangeException ex) { Console.WriteLine(ex.Message); }
