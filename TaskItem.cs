@@ -1,7 +1,9 @@
 // TaskItem.cs
 class TaskItem
 {
+    // Свойства и автосвойства
     private string _title = "";
+    private Priority _priority = Priority.Normal;
 
 
     public string Title
@@ -20,16 +22,41 @@ class TaskItem
     
     public string? Description { get; set; }
 
-    public Priority Priority { get; set; } = Priority.Low;
-
+    public Priority Priority
+    {
+        get => _priority;
+        set
+        {
+            if (!Enum.IsDefined(value)) 
+            { 
+                throw new ArgumentOutOfRangeException(nameof(value), "Некорректное значение приоритета.");
+            }
+            _priority = value;   
+        }
+    }
+ 
     public DateOnly? Deadline { get; set; }
+
+    public DateTime CreatedAt { get; }  
 
     public bool IsCompleted { get; private set; } // только внутри класса устанавливается значение
 
     public bool IsOverdue
         => !IsCompleted && Deadline is not null && Deadline < DateOnly.FromDateTime(DateTime.Today);
 
-    
+    // Конструкторы
+    public TaskItem(string title, string? description, Priority priority, DateOnly? deadline) 
+    {
+        Title = title;
+        Description = description;
+        Priority = priority;
+        Deadline = deadline;
+        CreatedAt = DateTime.Now; 
+    }
+
+    public TaskItem(string title) : this(title, null, Priority.Normal, null)
+    {}
+
     // Методы задачи
     public void MarkAsDone()
     {
