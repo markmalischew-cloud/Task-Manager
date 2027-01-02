@@ -4,15 +4,11 @@ TaskItem task2 = new TaskItem("Программирование");
 Console.WriteLine(task1.GetSummary());
 Console.WriteLine(task2.GetSummary());
 Console.WriteLine(task1.CreatedAt); // Показывает точное время создания
+task1.Title = "Не готовка"; // Валидно
+Console.WriteLine(task1.GetSummary());
 
-try
+try 
 {
-    TaskItem task3 = new TaskItem("", null, Priority.Normal, null);
+    task2.Title = ""; // Не валидно: будет исключение
 }
 catch (ArgumentException ex) { Console.WriteLine(ex.Message); }
-
-try
-{
-    TaskItem task3 = new TaskItem("Сделать дз", null, (Priority)99, null);
-}
-catch (ArgumentOutOfRangeException ex) { Console.WriteLine(ex.Message); }
