@@ -1,23 +1,15 @@
 // TaskItem.cs
-class TaskItem
+internal class TaskItem
 {
     // Свойства и автосвойства
-    private string _title = "";
+    private string _title;
     private Priority _priority = Priority.Normal;
 
 
     public string Title
     {
         get => _title;
-
-        set
-        {
-            if (string.IsNullOrWhiteSpace(value))
-            {
-                throw new ArgumentException("Название задачи не должно быть пустым или состоять только из пробелов.", nameof(value));
-            }
-            _title = value.Trim();
-        }
+        set => _title = ValidateTitle(value); // Валидация при каждом изменении
     }
     
     public string? Description { get; set; }
@@ -47,7 +39,7 @@ class TaskItem
     // Конструкторы
     public TaskItem(string title, string? description, Priority priority, DateOnly? deadline) 
     {
-        Title = title;
+        _title = ValidateTitle(title); // Валидация при создании
         Description = description;
         Priority = priority;
         Deadline = deadline;
@@ -58,6 +50,14 @@ class TaskItem
     {}
 
     // Методы задачи
+    private string ValidateTitle(string title)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            throw new ArgumentException("Название задачи не должно быть пустым или состоять только из пробелов.", nameof(title));
+        }
+        return title.Trim();
+    }
     public void MarkAsDone()
     {
         IsCompleted = true;
